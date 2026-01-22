@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameMerch - Premium Game Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="error-overlay"
+    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#200; color:#fff; z-index:999999; padding:2rem; overflow:auto; font-family:monospace;">
+    <h2>Critical Error</h2>
+    <pre id="error-content"></pre>
+  </div>
+  <script>
+    window.addEventListener('error', function (e) {
+      document.getElementById('error-overlay').style.display = 'block';
+      document.getElementById('error-content').innerText += 'Error: ' + e.message + '\nFile: ' + e.filename + ':' + e.lineno + '\n\n';
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      document.getElementById('error-overlay').style.display = 'block';
+      document.getElementById('error-content').innerText += 'Promise Error: ' + e.reason + '\n\n';
+    });
+  </script>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
