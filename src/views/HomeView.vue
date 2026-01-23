@@ -7,7 +7,16 @@
       </div>
     </header>
 
-    <div class="grid">
+    <div v-if="productStore.isLoading" class="loading-state">
+      <p>Loading games...</p>
+    </div>
+
+    <div v-else-if="productStore.error" class="error-state">
+      <p>{{ productStore.error }}</p>
+      <button @click="productStore.fetchProducts" class="btn btn-primary">Try Again</button>
+    </div>
+
+    <div v-else class="grid">
       <div v-for="product in productStore.products" :key="product.id" class="product-card card">
         <div class="img-wrapper">
           <img :src="product.image" :alt="product.title">

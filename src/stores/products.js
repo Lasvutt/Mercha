@@ -2,21 +2,102 @@ import { defineStore } from 'pinia'
 
 export const useProductStore = defineStore('products', {
     state: () => ({
-        products: JSON.parse(localStorage.getItem('products')) || [
-            { id: 1, title: 'Elden Ring', price: 599000, category: 'RPG', image: 'https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/phvVT0qZfcRms5qDAk0SI3CM.png' },
-            { id: 2, title: 'God of War Ragnarök', price: 879000, category: 'Action', image: 'https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png' },
-            { id: 3, title: 'Cyberpunk 2077', price: 450000, category: 'Sci-Fi', image: 'https://image.api.playstation.com/vulcan/ap/rnd/202311/2717/3015a99e82110e53a817478052cc294bd88ea30206124578.jpg' },
-            { id: 4, title: 'EA FC 24', price: 759000, category: 'Sports', image: 'https://image.api.playstation.com/vulcan/ap/rnd/202307/0615/1c52d439b1a5554308a096c5c7604a434c4890c008df483d.png' },
-            { id: 5, title: 'Spider-Man 2', price: 1029000, category: 'Action', image: 'https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/60db8566-353d-4c29-847e-d3f3f021ad5e.png' }
-        ]
+        products: [],
+        isLoading: false,
+        error: null
     }),
     actions: {
-        addProduct(product) {
-            this.products.push({ ...product, id: Date.now() })
-            this.save()
+        async fetchProducts() {
+            this.isLoading = true
+            this.error = null
+            try {
+                const baseUrl = import.meta.env.VITE_API_BASE_URL
+                if (!baseUrl) {
+                    throw new Error('VITE_API_BASE_URL is not defined. Please restart your dev server.')
+                }
+                const url = `${baseUrl}/produklist/dapetproduk`
+                console.log('Fetching from:', url)
+
+                const response = await fetch(url)
+                console.log('Response status:', response.status)
+
+                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`)
+
+                const data = await response.json()
+                console.log('Received data:', data)
+
+                if (!Array.isArray(data)) {
+                    throw new Error('API did not return an array')
+                }
+
+                // Map backend 'name' to frontend 'title'
+                this.products = data.map(item => ({
+                    ...item,
+                    title: item.name
+                }))
+            } catch (err) {
+                this.error = err.message
+                console.error('Fetch detail error:', err)
+            } finally {
+                this.isLoading = false
+            }
         },
-        save() {
-            localStorage.setItem('products', JSON.stringify(this.products))
+        async addProduct(product) {
+            this.isLoading = true
+            try {
+                const payload = {
+                    name: product.title,
+                    price: product.price,
+                    description: product.description || `Description for ${product.title}`,
+                    image: product.image,
+                    category: product.category,
+                    stock: product.stock || 100,
+                    rating: product.rating || 5
+                }
+
+                const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/produklist/buatproduk`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+
+                if (!response.ok) throw new Error('Failed to create product')
+
+                // Refresh list after adding
+                await this.fetchProducts()
+            } catch (err) {
+                this.error = err.message
+                console.error('Post error:', err)
+                throw err
+            } finally {
+                this.isLoading = false
+            }
+        },
+        async updateProduct(id, updatedProduct) {
+            this.isLoading = true
+            try {
+                const index = this.products.findIndex(p => p.id === id)
+                if (index !== -1) {
+                    this.products[index] = { ...this.products[index], ...updatedProduct, name: updatedProduct.title }
+                }
+            } catch (err) {
+                this.error = err.message
+                throw err
+            } finally {
+                this.isLoading = false
+            }
+        },
+        async deleteProduct(id) {
+            this.isLoading = true
+            try {
+                this.products = this.products.filter(p => p.id !== id)
+            } catch (err) {
+                this.error = err.message
+                throw err
+            } finally {
+                this.isLoading = false
+            }
         }
     }
 })
+

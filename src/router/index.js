@@ -44,6 +44,11 @@ const routes = [
                 path: 'seller/products/add',
                 component: SellerAddProduct,
                 meta: { requiresAuth: true }
+            },
+            {
+                path: 'seller/products/edit/:id',
+                component: SellerAddProduct,
+                meta: { requiresAuth: true }
             }
         ]
     },

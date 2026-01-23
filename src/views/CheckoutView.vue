@@ -51,10 +51,66 @@ const proceed = () => {
 </script>
 
 <style scoped>
-.form-card { max-width: 600px; margin: 0 auto; }
-.form-group { margin-bottom: 1rem; }
-.form-group label { display: block; marginBottom: 0.5rem; color: var(--text-muted); }
-.summary-box { background: var(--bg-dark); padding: 1rem; border-radius: 8px; margin: 2rem 0; }
-.total { font-weight: 700; color: var(--primary); margin-top: 0.5rem; font-size: 1.1rem; }
-.full-width { width: 100%; justify-content: center; }
+.checkout-view { 
+  padding: 1rem 1rem 4rem 1rem; 
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.text-gradient { 
+  margin-bottom: 2rem; 
+  text-align: center;
+}
+
+.form-card { 
+  padding: 2.5rem; 
+  width: 100%;
+}
+
+.form-card h3 {
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  color: white;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { 
+  display: block; 
+  margin-bottom: 0.6rem; 
+  color: var(--text-muted); 
+  font-size: 0.9rem;
+}
+
+.summary-box { 
+  background: rgba(255, 255, 255, 0.03); 
+  padding: 1.5rem; 
+  border-radius: 12px; 
+  margin: 2.5rem 0; 
+  border: 1px solid var(--border);
+}
+.summary-box .flex-between { margin-bottom: 0.75rem; color: var(--text-muted); }
+.summary-box .total { 
+  font-weight: 700; 
+  color: white; 
+  margin-top: 1rem; 
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 1.2rem; 
+}
+.summary-box .total span:last-child { color: var(--primary); }
+
+.full-width { 
+  width: 100%; 
+  justify-content: center; 
+  height: 55px;
+  font-size: 1.1rem;
+  border-radius: 12px;
+}
+
+@media (max-width: 576px) {
+  .form-card { padding: 1.5rem; }
+  .checkout-view { padding: 1rem 0.75rem 3rem 0.75rem; }
+}
 </style>
