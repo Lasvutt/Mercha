@@ -21,6 +21,13 @@ export const useCartStore = defineStore('cart', {
             this.items = this.items.filter(i => i.id !== id)
             this.save()
         },
+        updateQuantity(id, qty) {
+            const item = this.items.find(i => i.id === id)
+            if (item) {
+                item.quantity = Math.max(1, qty)
+                this.save()
+            }
+        },
         clearCart() {
             this.items = []
             this.save()

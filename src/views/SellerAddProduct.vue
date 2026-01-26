@@ -1,108 +1,109 @@
 <template>
   <div class="product-form-view container">
-    <div class="header">
+    <div class="header-section">
       <router-link to="/seller/products" class="back-link">
-        <i class="ri-arrow-left-line"></i> Back to Products
+        <i class="ri-arrow-left-s-line"></i> <span>Kembali ke Katalog</span>
       </router-link>
-      <h1 class="text-gradient">{{ isEdit ? 'Edit Game' : 'Add New Game' }}</h1>
+      <h1 class="text-neon-title">{{ isEdit ? 'Modifikasi' : 'Inisialisasi' }} <span class="dim">Game</span></h1>
     </div>
 
-    <div class="form-layout">
+    <div class="form-layout-cyber">
       <!-- Form Section -->
-      <div class="card form-card">
-        <form @submit.prevent="save" class="modern-form">
-          <div class="form-section">
-            <h3 class="section-title">General Information</h3>
+      <div class="glass-card form-card-cyber">
+        <form @submit.prevent="save" class="cyber-form">
+          <div class="form-block">
+            <h3 class="block-title"><i class="ri-database-2-line"></i> Data Metadata</h3>
             <div class="form-group">
-              <label>Game Title</label>
+              <label>Judul Game</label>
               <div class="input-wrapper">
-                <i class="ri-gamepad-line"></i>
-                <input v-model="form.title" placeholder="e.g. Elden Ring" required>
+                <input v-model="form.title" placeholder="Contoh: Ownera Legacy" required>
+                <div class="focus-line"></div>
               </div>
             </div>
             
-            <div class="form-row">
+            <div class="form-row-cyber">
               <div class="form-group">
-                <label>Price (IDR)</label>
+                <label>Nilai Investasi (IDR)</label>
                 <div class="input-wrapper">
-                  <i class="ri-price-tag-3-line"></i>
                   <input v-model.number="form.price" type="number" placeholder="0" required>
+                  <div class="focus-line"></div>
                 </div>
               </div>
               <div class="form-group">
-                <label>Category</label>
+                <label>Sektor Kategori</label>
                 <div class="input-wrapper">
-                  <i class="ri-apps-2-line"></i>
                   <select v-model="form.category">
                     <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
                   </select>
+                  <div class="focus-line"></div>
                 </div>
               </div>
             </div>
 
             <div class="form-group">
-              <label>Description</label>
+              <label>Deskripsi Metadata</label>
               <div class="input-wrapper">
-                <i class="ri-text-snippet"></i>
-                <textarea v-model="form.description" placeholder="Write something about the game..." rows="4"></textarea>
+                <textarea v-model="form.description" placeholder="Tuliskan spesifikasi mendalam tentang game ini..." rows="4"></textarea>
+                <div class="focus-line"></div>
               </div>
             </div>
           </div>
 
-          <div class="form-section">
-            <h3 class="section-title">Inventory & Media</h3>
-            <div class="form-row">
+          <div class="form-block">
+            <h3 class="block-title"><i class="ri-shield-user-line"></i> Parameter Operasional</h3>
+            <div class="form-row-cyber">
               <div class="form-group">
-                <label>Stock Quantity</label>
+                <label>Kuantitas Stok</label>
                 <div class="input-wrapper">
-                  <i class="ri-stack-line"></i>
                   <input v-model.number="form.stock" type="number" placeholder="100">
+                  <div class="focus-line"></div>
                 </div>
               </div>
               <div class="form-group">
-                <label>Rating (1-5)</label>
+                <label>Rating Indeks (1-5)</label>
                 <div class="input-wrapper">
-                  <i class="ri-star-line"></i>
                   <input v-model.number="form.rating" type="number" step="0.1" min="0" max="5">
+                  <div class="focus-line"></div>
                 </div>
               </div>
             </div>
 
             <div class="form-group">
-              <label>Image URL</label>
+              <label>Link Visual Game (URL)</label>
               <div class="input-wrapper">
-                <i class="ri-image-line"></i>
                 <input v-model="form.image" placeholder="https://..." required>
+                <div class="focus-line"></div>
               </div>
             </div>
           </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary submit-btn" :disabled="isLoading">
-              <span v-if="!isLoading">{{ isEdit ? 'Update Listing' : 'Create Listing' }}</span>
-              <span v-else class="loader"></span>
+          <div class="form-actions-cyber">
+            <button type="submit" class="btn-submit-cyber" :disabled="isLoading">
+              <span v-if="!isLoading">{{ isEdit ? 'Sinkronisasi Perubahan' : 'Deploy Listing Baru' }}</span>
+              <div v-else class="cyber-spinner-small"></div>
             </button>
           </div>
         </form>
       </div>
 
       <!-- Live Preview Section -->
-      <div class="preview-section">
-        <h3 class="preview-title">Live Preview</h3>
-        <div class="product-card card">
-          <div class="img-wrapper">
-            <img :src="form.image || 'https://via.placeholder.com/300x400?text=No+Image'" :alt="form.title">
-            <span class="category-tag">{{ form.category }}</span>
+      <div class="preview-panel">
+        <h3 class="preview-title"><i class="ri-eye-line"></i> Visualisasi Real-time</h3>
+        <div class="cyber-card-preview">
+          <div class="preview-img-box">
+            <img :src="form.image || 'https://images.unsplash.com/photo-1614680376593-902f74cc0d41?q=80&w=2070&auto=format&fit=crop'" :alt="form.title">
+            <span class="preview-cat">{{ form.category }}</span>
           </div>
-          <div class="card-body">
-            <h3>{{ form.title || 'Game Title' }}</h3>
-            <div class="flex-between">
-              <span class="price">{{ formatPrice(form.price || 0) }}</span>
-              <div class="rating">
+          <div class="preview-body">
+            <h3 class="preview-name">{{ form.title || 'Judul Game Terdeteksi' }}</h3>
+            <div class="preview-footer">
+              <span class="preview-price">{{ formatPrice(form.price || 0) }}</span>
+              <div class="preview-rating">
                 <i class="ri-star-fill"></i> {{ form.rating || '0.0' }}
               </div>
             </div>
           </div>
+          <div class="preview-scan-glow"></div>
         </div>
       </div>
     </div>
@@ -144,7 +145,7 @@ onMounted(() => {
   }
 })
 
-const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(p)
+const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(p)
 
 const save = async () => {
   isLoading.value = true
@@ -164,52 +165,166 @@ const save = async () => {
 </script>
 
 <style scoped>
-.product-form-view { padding-bottom: 4rem; }
-.header { margin-bottom: 2.5rem; }
-.back-link { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-bottom: 1rem; transition: 0.3s; }
+.product-form-view { padding: 2rem 1.5rem 6rem; }
+
+.header-section { margin-bottom: 4rem; }
+
+.text-neon-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dim { opacity: 0.6; }
+
+.back-link { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  color: var(--text-muted); 
+  text-decoration: none; 
+  font-size: 0.9rem; 
+  margin-bottom: 1.5rem; 
+  transition: 0.3s; 
+  font-weight: 600;
+}
 .back-link:hover { color: var(--primary); }
 
-.form-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+.form-layout-cyber { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; }
 
-.form-card { padding: 2.5rem; }
-.section-title { font-size: 1.1rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--primary); }
-.form-section { margin-bottom: 2.5rem; }
+.form-card-cyber { padding: 3rem; border-radius: 40px; }
 
-.form-group { margin-bottom: 1.5rem; flex: 1; }
-.form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
-
-.input-wrapper { position: relative; display: flex; align-items: center; }
-.input-wrapper i { position: absolute; left: 1rem; color: var(--text-muted); font-size: 1.1rem; }
-.input-wrapper input, .input-wrapper select, .input-wrapper textarea {
-  width: 100%; padding: 0.85rem 1rem 0.85rem 2.8rem; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px; color: white; transition: 0.3s; font-size: 0.95rem;
+.block-title { 
+  font-size: 1.2rem; 
+  margin-bottom: 2.5rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.75rem; 
+  color: var(--primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-.input-wrapper select { appearance: none; cursor: pointer; }
-.input-wrapper input:focus, .input-wrapper select:focus, .input-wrapper textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 4px rgba(255, 42, 42, 0.1); }
 
-.form-row { display: flex; gap: 1.5rem; }
+.form-block { margin-bottom: 4rem; }
 
-.submit-btn { width: 100%; height: 50px; font-size: 1.1rem; font-weight: 700; margin-top: 1rem; justify-content: center; }
+.form-group { margin-bottom: 2rem; flex: 1; }
+.form-group label { display: block; margin-bottom: 0.8rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
 
-/* Preview Styling */
-.preview-title { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-muted); }
-.preview-section .product-card { max-width: 320px; margin: 0 auto; }
-.img-wrapper { height: 350px; border-radius: 8px; overflow: hidden; position: relative; margin-bottom: 1rem; }
-.img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
-.category-tag { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; backdrop-filter: blur(4px); }
-.card-body h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-.price { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
-.rating { display: flex; align-items: center; gap: 0.25rem; color: #ffca28; font-weight: 600; }
+.input-wrapper { position: relative; }
 
-.loader { width: 24px; height: 24px; border: 3px solid white; border-bottom-color: transparent; border-radius: 50%; display: inline-block; animation: rotation 1s linear infinite; }
-@keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-@media (max-width: 992px) {
-  .form-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .preview-section { order: -1; }
+input, select, textarea {
+  width: 100%; 
+  padding: 1.1rem; 
+  background: rgba(255, 255, 255, 0.03); 
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  border-radius: 15px; 
+  color: white; 
+  transition: 0.3s; 
+  font-size: 1rem;
 }
-@media (max-width: 576px) {
-  .form-row { flex-direction: column; gap: 0; }
-  .form-card { padding: 1.5rem; }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--primary);
+}
+
+.focus-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s ease;
+  transform: translateX(-50%);
+}
+
+input:focus + .focus-line, select:focus + .focus-line, textarea:focus + .focus-line { width: 100%; }
+
+.form-row-cyber { display: flex; gap: 2rem; }
+
+.btn-submit-cyber { 
+  width: 100%; 
+  height: 65px; 
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 5px 20px var(--primary-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-submit-cyber:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px var(--primary-glow);
+}
+
+/* Preview */
+.preview-title { font-size: 1.1rem; margin-bottom: 2rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; }
+.cyber-card-preview { 
+  background: rgba(168, 85, 247, 0.05); 
+  border: 1px solid var(--primary); 
+  border-radius: 30px; 
+  padding: 1.5rem; 
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-img-box { height: 380px; border-radius: 20px; overflow: hidden; position: relative; margin-bottom: 1.5rem; }
+.preview-img-box img { width: 100%; height: 100%; object-fit: cover; }
+.preview-cat { position: absolute; top: 15px; left: 15px; background: var(--primary); color: white; padding: 4px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+
+.preview-name { font-size: 1.4rem; margin-bottom: 1.5rem; color: white; font-weight: 800; }
+.preview-footer { display: flex; justify-content: space-between; align-items: center; }
+.preview-price { color: var(--primary); font-weight: 800; font-size: 1.3rem; text-shadow: 0 0 10px var(--primary-glow); }
+.preview-rating { display: flex; align-items: center; gap: 0.4rem; color: #fbbf24; font-weight: 800; }
+
+.preview-scan-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--primary);
+  box-shadow: 0 0 20px var(--primary);
+  opacity: 0.3;
+  animation: scan-preview 4s ease-in-out infinite;
+}
+
+@keyframes scan-preview {
+  0%, 100% { top: 0; }
+  50% { top: 100%; }
+}
+
+.cyber-spinner-small {
+  width: 28px;
+  height: 28px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1100px) {
+  .form-layout-cyber { grid-template-columns: 1fr; gap: 3rem; }
+  .preview-panel { order: -1; }
+  .cyber-card-preview { max-width: 400px; margin: 0 auto; }
+}
+
+@media (max-width: 600px) {
+  .form-row-cyber { flex-direction: column; gap: 0; }
+  .form-card-cyber { padding: 2rem 1.5rem; }
 }
 </style>
-

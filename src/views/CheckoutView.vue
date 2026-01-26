@@ -1,29 +1,54 @@
 <template>
   <div class="checkout-view container">
-    <h1 class="text-gradient">Checkout</h1>
+    <div class="page-glow"></div>
+    <div class="header-section text-center">
+      <h1 class="text-neon-title">Inisialisasi <span class="dim">Vault</span></h1>
+      <p class="subtitle">Lengkapi protokol identitas untuk melanjutkan transmisi.</p>
+    </div>
     
-    <div class="card form-card">
-      <h3>Customer Details</h3>
+    <div class="glass-card form-card">
+      <div class="form-header">
+        <i class="ri-fingerprint-line"></i>
+        <h3>Protokol Identitas</h3>
+      </div>
       <form @submit.prevent="proceed">
         <div class="form-group">
-          <label>Full Name</label>
-          <input v-model="form.name" required placeholder="John Doe">
+          <label><i class="ri-user-smile-line"></i> Nama Lengkap</label>
+          <div class="input-wrapper">
+            <input v-model="form.name" required placeholder="John Doe">
+            <div class="input-focus-line"></div>
+          </div>
         </div>
         <div class="form-group">
-          <label>Email</label>
-          <input v-model="form.email" type="email" required placeholder="john@example.com">
+          <label><i class="ri-mail-send-line"></i> Alamat Email</label>
+          <div class="input-wrapper">
+            <input v-model="form.email" type="email" required placeholder="john@example.com">
+            <div class="input-focus-line"></div>
+          </div>
         </div>
         <div class="form-group">
-          <label>Phone (WhatsApp)</label>
-          <input v-model="form.phone" required placeholder="0812...">
+          <label><i class="ri-whatsapp-line"></i> Nomor WhatsApp</label>
+          <div class="input-wrapper">
+            <input v-model="form.phone" required placeholder="0812...">
+            <div class="input-focus-line"></div>
+          </div>
         </div>
 
-        <div class="summary-box">
-          <div class="flex-between"><span>Items</span><span>{{ cartStore.items.length }}</span></div>
-          <div class="flex-between total"><span>Total Pay</span><span>{{ formatPrice(cartStore.total) }}</span></div>
+        <div class="summary-box glass">
+          <div class="row">
+            <span>Item Transaksi</span>
+            <span class="val">{{ cartStore.items.length }} Unit</span>
+          </div>
+          <div class="row total">
+            <span>Total Investasi</span>
+            <span class="price-neon">{{ formatPrice(cartStore.total) }}</span>
+          </div>
         </div>
 
-        <button type="submit" class="btn btn-primary full-width">Proceed to Payment <i class="ri-arrow-right-line"></i></button>
+        <button type="submit" class="btn-proceed">
+          <span>Otorisasi Pembayaran</span>
+          <i class="ri-shield-flash-line"></i>
+        </button>
       </form>
     </div>
   </div>
@@ -38,7 +63,7 @@ const cartStore = useCartStore()
 const router = useRouter()
 const form = ref({ name: '', email: '', phone: '' })
 
-const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(p)
+const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(p)
 
 const proceed = () => {
   sessionStorage.setItem('checkout_data', JSON.stringify({
@@ -52,65 +77,138 @@ const proceed = () => {
 
 <style scoped>
 .checkout-view { 
-  padding: 1rem 1rem 4rem 1rem; 
+  padding: 3rem 1.5rem 6rem; 
   max-width: 800px;
   margin: 0 auto;
+  position: relative;
 }
 
-.text-gradient { 
-  margin-bottom: 2rem; 
-  text-align: center;
+.page-glow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+  z-index: -1;
 }
+
+.text-neon-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dim { opacity: 0.6; }
+.subtitle { color: var(--text-muted); margin-top: 0.5rem; font-size: 0.95rem; }
 
 .form-card { 
-  padding: 2.5rem; 
-  width: 100%;
+  margin-top: 3rem;
+  padding: 3rem; 
+  border-radius: 30px;
 }
 
-.form-card h3 {
-  margin-bottom: 2rem;
-  font-size: 1.25rem;
-  color: white;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 1rem;
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--primary);
 }
 
-.form-group { margin-bottom: 1.5rem; }
+.form-header i { font-size: 2rem; }
+.form-header h3 { font-size: 1.4rem; margin: 0; color: white; }
+
+.form-group { margin-bottom: 2rem; }
 .form-group label { 
-  display: block; 
-  margin-bottom: 0.6rem; 
+  display: flex; 
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem; 
   color: var(--text-muted); 
   font-size: 0.9rem;
+  font-weight: 600;
 }
+
+.input-wrapper { position: relative; }
+
+input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.2rem;
+  border-radius: 12px;
+  color: white;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary);
+}
+
+.input-focus-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s ease;
+  transform: translateX(-50%);
+}
+
+input:focus + .input-focus-line { width: 100%; }
 
 .summary-box { 
-  background: rgba(255, 255, 255, 0.03); 
-  padding: 1.5rem; 
-  border-radius: 12px; 
-  margin: 2.5rem 0; 
-  border: 1px solid var(--border);
+  padding: 2rem; 
+  border-radius: 20px; 
+  margin: 3rem 0; 
 }
-.summary-box .flex-between { margin-bottom: 0.75rem; color: var(--text-muted); }
-.summary-box .total { 
-  font-weight: 700; 
-  color: white; 
-  margin-top: 1rem; 
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 1.2rem; 
-}
-.summary-box .total span:last-child { color: var(--primary); }
 
-.full-width { 
+.summary-box .row { display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-muted); }
+.summary-box .val { color: white; font-weight: 600; }
+
+.summary-box .total { 
+  margin-top: 1.5rem; 
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.2rem; 
+  font-weight: 800;
+  color: white;
+}
+
+.price-neon { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+
+.btn-proceed { 
   width: 100%; 
-  justify-content: center; 
-  height: 55px;
-  font-size: 1.1rem;
-  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  height: 60px;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn-proceed:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px var(--primary-glow);
 }
 
 @media (max-width: 576px) {
-  .form-card { padding: 1.5rem; }
-  .checkout-view { padding: 1rem 0.75rem 3rem 0.75rem; }
+  .form-card { padding: 2rem 1.5rem; }
+  .checkout-view { padding: 2rem 1rem; }
 }
 </style>

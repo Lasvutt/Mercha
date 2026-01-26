@@ -1,31 +1,44 @@
 <template>
   <div class="cart-view container">
-    <h1 class="text-gradient">Your Cart</h1>
+    <div class="page-glow"></div>
+    <div class="header-section">
+      <h1 class="text-neon-title">Vault <span class="dim">Saku</span></h1>
+      <div class="header-line"></div>
+    </div>
 
-    <div v-if="cartStore.items.length === 0" class="empty-state">
-      <i class="ri-shopping-cart-line"></i>
-      <p>Cart is empty</p>
-      <router-link to="/" class="btn btn-primary">Browse Games</router-link>
+    <div v-if="cartStore.items.length === 0" class="empty-state glass">
+      <div class="empty-icon-box">
+        <i class="ri-ghost-line"></i>
+      </div>
+      <h2>Vault Kamu Kosong</h2>
+      <p>Mulai koleksi game impianmu sekarang di Ownera.</p>
+      <router-link to="/" class="btn-cyber">
+        <span>Eksplorasi Jagat Game</span>
+        <i class="ri-flashlight-line"></i>
+      </router-link>
     </div>
 
     <div v-else class="cart-layout">
       <div class="cart-list">
         <transition-group name="list">
-          <div v-for="item in cartStore.items" :key="item.id" class="cart-item card">
-            <img :src="item.image">
+          <div v-for="item in cartStore.items" :key="item.id" class="cart-item glass-card">
+            <div class="item-visual">
+              <img :src="item.image">
+              <div class="item-glow"></div>
+            </div>
             <div class="item-info">
+              <span class="cat-tag">{{ item.category }}</span>
               <h3>{{ item.title }}</h3>
-              <p class="item-category">{{ item.category }}</p>
               <p class="item-price">{{ formatPrice(item.price) }}</p>
             </div>
             <div class="actions">
-              <div class="qty-control">
+              <div class="qty-control glass">
                 <button @click="cartStore.updateQuantity(item.id, item.quantity - 1)" class="btn-qty">-</button>
-                <span>{{ item.quantity }}</span>
+                <span class="qty-num">{{ item.quantity }}</span>
                 <button @click="cartStore.updateQuantity(item.id, item.quantity + 1)" class="btn-qty">+</button>
               </div>
-              <button @click="cartStore.removeFromCart(item.id)" class="btn-del">
-                <i class="ri-delete-bin-line"></i>
+              <button @click="cartStore.removeFromCart(item.id)" class="btn-del" title="Hapus dari Vault">
+                <i class="ri-delete-bin-7-line"></i>
               </button>
             </div>
           </div>
@@ -33,22 +46,23 @@
       </div>
 
       <div class="summary-wrapper">
-        <div class="cart-summary card sticky">
-          <h3>Order Summary</h3>
+        <div class="cart-summary glass-card sticky">
+          <h3 class="summary-title"><i class="ri-terminal-box-line"></i> Ringkasan Ordermu</h3>
           <div class="summary-details">
             <div class="row"><span>Subtotal</span><span>{{ formatPrice(cartStore.subtotal) }}</span></div>
-            <div class="row"><span>Admin Fee</span><span>{{ formatPrice(cartStore.adminFee) }}</span></div>
-            <div class="divider"></div>
+            <div class="row"><span>Admin Protocol</span><span>{{ formatPrice(cartStore.adminFee) }}</span></div>
+            <div class="divider-neon"></div>
             <div class="row total">
-              <span>Total Amount</span>
-              <span>{{ formatPrice(cartStore.total) }}</span>
+              <span>Total Investasi</span>
+              <span class="price-neon">{{ formatPrice(cartStore.total) }}</span>
             </div>
           </div>
-          <router-link to="/checkout" class="btn btn-primary checkout-btn">
-            Proceed to Checkout <i class="ri-arrow-right-line"></i>
+          <router-link to="/checkout" class="btn-checkout">
+            <span>Inisialisasi Checkout</span>
+            <i class="ri-arrow-right-up-line"></i>
           </router-link>
           <router-link to="/" class="continue-link">
-            <i class="ri-arrow-left-line"></i> Continue Shopping
+            <i class="ri-arrow-left-s-line"></i> Kembali Eksplorasi
           </router-link>
         </div>
       </div>
@@ -59,159 +73,241 @@
 <script setup>
 import { useCartStore } from '../stores/cart'
 const cartStore = useCartStore()
-const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(p)
+const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(p)
 </script>
 
 <style scoped>
-.cart-view { padding-bottom: 4rem; }
+.cart-view { padding-bottom: 6rem; position: relative; min-height: 80vh; }
+
+.page-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.text-neon-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-neon-title .dim { opacity: 0.7; }
+
+.header-section { margin-bottom: 3rem; }
+.header-line { height: 1px; width: 100px; background: var(--primary); }
+
 .empty-state { 
   text-align: center; 
-  margin-top: 5rem; 
-  color: var(--text-muted); 
-  padding: 4rem 2rem; 
-  background: var(--bg-card); 
-  border-radius: 20px; 
-  border: 1px dashed var(--border); 
+  padding: 5rem 2rem; 
+  border-radius: 30px; 
 }
-.empty-state i { font-size: 5rem; opacity: 0.15; display: block; margin-bottom: 1.5rem; }
+
+.empty-icon-box {
+  font-size: 4rem;
+  color: var(--primary);
+  margin-bottom: 2rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.btn-cyber {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--primary);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  font-weight: 700;
+  margin-top: 2rem;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.btn-cyber:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--primary-glow);
+}
 
 .cart-layout { 
   display: grid; 
   grid-template-columns: 1.6fr 1fr; 
-  gap: 2.5rem; 
-  margin-top: 2rem; 
-  align-items: start; 
+  gap: 3rem; 
 }
 
-.cart-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.cart-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
 .cart-item { 
   display: flex; 
   align-items: center; 
-  gap: 1.5rem; 
-  padding: 1.25rem; 
-  transition: transform 0.3s ease, border-color 0.3s ease;
-  border: 1px solid var(--border);
-}
-.cart-item:hover {
-  border-color: rgba(255, 42, 42, 0.3);
-  transform: translateY(-2px);
+  gap: 2rem; 
+  padding: 1.5rem; 
+  transition: 0.4s;
 }
 
-.cart-item img { 
-  width: 110px; 
-  height: 110px; 
-  object-fit: cover; 
-  border-radius: 12px; 
-  background: var(--bg-dark);
+.cart-item:hover {
+  border-color: var(--primary);
+  transform: translateX(10px);
 }
+
+.item-visual {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.item-visual img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  border-radius: 15px; 
+}
+
+.item-glow {
+  position: absolute;
+  inset: -5px;
+  background: var(--primary);
+  filter: blur(15px);
+  opacity: 0;
+  z-index: -1;
+  transition: 0.3s;
+}
+
+.cart-item:hover .item-glow { opacity: 0.2; }
 
 .item-info { flex: 1; }
-.item-info h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: white; }
-.item-category { 
-  display: inline-block;
-  font-size: 0.75rem; 
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-muted); 
-  padding: 3px 10px;
-  border-radius: 6px;
-  margin-bottom: 0.75rem; 
+
+.cat-tag {
+  font-size: 0.7rem;
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--primary);
+  padding: 2px 10px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-.item-price { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
+
+.item-info h3 { font-size: 1.25rem; margin: 0.5rem 0; color: white; }
+.item-price { color: #fff; font-weight: 800; font-size: 1.15rem; opacity: 0.9; }
 
 .actions { 
   display: flex; 
   flex-direction: column; 
   align-items: flex-end; 
-  gap: 1.25rem; 
-  justify-content: space-between;
-  align-self: stretch;
+  gap: 1.5rem; 
 }
 
 .qty-control { 
   display: flex; 
   align-items: center; 
   gap: 0.5rem; 
-  background: var(--bg-dark); 
-  padding: 4px; 
-  border-radius: 10px; 
-  border: 1px solid var(--border); 
+  padding: 6px; 
+  border-radius: 12px; 
 }
+
 .btn-qty { 
-  background: rgba(255, 255, 255, 0.03); 
+  background: rgba(255, 255, 255, 0.05); 
   border: none; 
   color: white; 
-  cursor: pointer; 
-  font-size: 1rem; 
   width: 32px; 
   height: 32px;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  cursor: pointer;
   transition: 0.2s;
 }
-.btn-qty:hover { background: var(--border); }
-.qty-control span { 
-  min-width: 30px; 
-  text-align: center; 
-  font-weight: 600; 
-  font-size: 0.95rem;
-}
+
+.btn-qty:hover { background: var(--primary); }
+
+.qty-num { font-weight: 700; width: 30px; text-align: center; }
 
 .btn-del { 
-  background: rgba(255, 77, 77, 0.1); 
-  border: 1px solid transparent;
+  background: transparent;
+  border: 1px solid rgba(255, 77, 77, 0.2);
   color: #ff4d4d; 
-  width: 38px; 
-  height: 38px; 
+  width: 40px; 
+  height: 40px; 
   border-radius: 10px; 
   cursor: pointer; 
   transition: 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
+
 .btn-del:hover { 
   background: #ff4d4d; 
   color: white; 
-  box-shadow: 0 4px 12px rgba(255, 77, 77, 0.3);
 }
 
 .summary-wrapper { position: relative; }
 .sticky { position: sticky; top: 100px; }
-.cart-summary { padding: 2rem; border-radius: 20px; }
-.cart-summary h3 { margin-bottom: 1.75rem; font-size: 1.35rem; }
-.summary-details .row { display: flex; justify-content: space-between; margin-bottom: 1.25rem; color: var(--text-muted); font-size: 1rem; }
-.divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
-.total { color: white !important; font-weight: 700; font-size: 1.25rem; }
-.total span:last-child { color: var(--primary); }
 
-.checkout-btn { 
-  width: 100%; 
-  justify-content: center; 
-  height: 55px; 
-  font-size: 1.1rem; 
-  margin-top: 1.5rem; 
+.cart-summary { padding: 2.5rem; border-radius: 30px; }
+
+.summary-title { 
+  font-size: 1.2rem; 
+  margin-bottom: 2rem; 
+  display: flex; 
+  align-items: center; 
   gap: 0.75rem; 
-  font-weight: 700; 
-  border-radius: 14px;
+  color: var(--primary);
 }
+
+.summary-details .row { display: flex; justify-content: space-between; margin-bottom: 1.5rem; color: var(--text-muted); }
+.divider-neon { height: 1px; background: linear-gradient(90deg, var(--primary), transparent); margin: 1.5rem 0; }
+.total { color: white !important; font-weight: 800; font-size: 1.4rem; }
+.price-neon { color: var(--primary) !important; text-shadow: 0 0 10px var(--primary-glow); }
+
+.btn-checkout { 
+  width: 100%; 
+  background: var(--primary);
+  color: white;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+  margin-top: 2rem;
+  transition: 0.4s;
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn-checkout:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px var(--primary-glow);
+}
+
 .continue-link { 
   display: flex; 
   align-items: center; 
   justify-content: center; 
   gap: 0.5rem; 
-  margin-top: 1.25rem; 
+  margin-top: 1.5rem; 
   color: var(--text-muted); 
   text-decoration: none; 
-  font-size: 0.95rem; 
+  font-size: 0.9rem; 
   transition: 0.3s; 
 }
-.continue-link:hover { color: var(--primary); }
+
+.continue-link:hover { color: white; }
 
 /* Animations */
-.list-enter-active, .list-leave-active { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-.list-enter-from, .list-leave-to { opacity: 0; transform: translateY(20px); }
+.list-enter-active, .list-leave-active { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.list-enter-from, .list-leave-to { opacity: 0; transform: translateX(-30px); }
 
 @media (max-width: 992px) {
   .cart-layout { grid-template-columns: 1fr; }
@@ -219,16 +315,9 @@ const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', c
 }
 
 @media (max-width: 576px) {
-  .cart-item { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .cart-item img { width: 100%; height: 180px; }
-  .actions { 
-    flex-direction: row; 
-    align-items: center; 
-    height: auto;
-    margin-top: 0.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
+  .cart-item { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .item-visual { width: 100%; height: 200px; }
+  .actions { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; border-top: 1px solid var(--border); padding-top: 1rem; }
 }
 </style>
 

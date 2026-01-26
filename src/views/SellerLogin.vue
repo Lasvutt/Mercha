@@ -1,50 +1,45 @@
 <template>
   <div class="login-page">
-    <!-- Abstract Background Elements -->
-    <div class="abstract-bg">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-    </div>
-
+    <div class="page-glow"></div>
+    
     <div class="login-container">
-      <div class="login-card">
+      <div class="glass-card login-card">
         <div class="card-header">
-          <div class="logo-circle">
-            <i class="ri-store-2-line"></i>
+          <div class="logo-box">
+            <i class="ri-rocket-2-fill"></i>
           </div>
-          <h1 class="text-gradient">Seller Portal</h1>
-          <p class="subtitle">Enter your credentials to manage your store</p>
+          <h1 class="text-neon-title">Terminal <span class="dim">Seller</span></h1>
+          <p class="subtitle">Otorisasi diperlukan untuk akses protokol Ownera.</p>
         </div>
 
         <form @submit.prevent="login" class="login-form">
           <div class="form-group">
-            <label>Username</label>
+            <label><i class="ri-user-settings-line"></i> Identitas Admin</label>
             <div class="input-wrapper">
-              <i class="ri-user-line"></i>
-              <input v-model="username" placeholder="Enter username" required>
+              <input v-model="username" placeholder="Masukkan username" required>
+              <div class="input-focus-line"></div>
             </div>
           </div>
           <div class="form-group">
-            <label>Password</label>
+            <label><i class="ri-key-2-line"></i> Kode Akses</label>
             <div class="input-wrapper">
-              <i class="ri-lock-line"></i>
-              <input v-model="password" type="password" placeholder="Enter password" required>
+              <input v-model="password" type="password" placeholder="Masukkan password" required>
+              <div class="input-focus-line"></div>
             </div>
           </div>
           
-          <button type="submit" class="btn btn-primary login-btn" :disabled="isLoading">
-            <span v-if="!isLoading">Login to Dashboard</span>
-            <span v-else class="loader"></span>
+          <button type="submit" class="btn-login" :disabled="isLoading">
+            <span v-if="!isLoading">Mulai Sesi</span>
+            <div v-else class="cyber-spinner-mini"></div>
           </button>
           
-          <p v-if="error" class="error-msg">
+          <p v-if="error" class="error-msg glass">
             <i class="ri-error-warning-line"></i> {{ error }}
           </p>
         </form>
 
         <router-link to="/" class="back-link">
-          <i class="ri-arrow-left-line"></i> Back to Store
+          <i class="ri-arrow-left-s-line"></i> Kembali ke Galaksi Game
         </router-link>
       </div>
     </div>
@@ -67,12 +62,11 @@ const login = () => {
   isLoading.value = true
   error.value = ''
   
-  // Simulate network delay for premium feel
   setTimeout(() => {
-    if (authStore.login(username.value, password.value)) {
+    if (authStore.sellerLogin(username.value, password.value)) {
       router.push('/seller/dashboard')
     } else {
-      error.value = 'Invalid credentials. Use admin/admin'
+      error.value = 'Akses ditolak. Periksa kembali kredensial Anda.'
     }
     isLoading.value = false
   }, 1000)
@@ -87,46 +81,16 @@ const login = () => {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: #0a0a0a;
+  background: #0f0c29;
   padding: 1.5rem;
 }
 
-/* Abstract Background */
-.abstract-bg {
+.page-glow {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-.blob {
-  position: absolute;
-  filter: blur(80px);
-  border-radius: 50%;
-  opacity: 0.15;
-}
-.blob-1 {
-  width: 400px;
-  height: 400px;
-  background: var(--primary);
-  top: -100px;
-  right: -100px;
-}
-.blob-2 {
-  width: 300px;
-  height: 300px;
-  background: #4d0000;
-  bottom: -50px;
-  left: -50px;
-}
-.blob-3 {
-  width: 250px;
-  height: 250px;
-  background: var(--primary);
-  top: 50%;
-  left: 20%;
-  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+  z-index: 0;
 }
 
 .login-container {
@@ -137,100 +101,117 @@ const login = () => {
 }
 
 .login-card {
-  background: rgba(20, 20, 20, 0.8);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 24px;
-  padding: 3rem 2.5rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  padding: 4rem 3rem;
+  border-radius: 40px;
 }
 
 .card-header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
-.logo-circle {
-  width: 60px;
-  height: 60px;
-  background: rgba(255, 42, 42, 0.1);
+.logo-box {
+  width: 70px;
+  height: 70px;
+  background: rgba(168, 85, 247, 0.1);
   color: var(--primary);
-  border-radius: 18px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 2.5rem;
+  margin: 0 auto 2rem;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.text-neon-title {
   font-size: 2rem;
-  margin: 0 auto 1.5rem;
-  border: 1px solid rgba(255, 42, 42, 0.2);
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.subtitle {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
-}
+.dim { opacity: 0.6; }
+.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
 
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
+.login-form { display: flex; flex-direction: column; gap: 2rem; }
 
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.input-wrapper {
-  position: relative;
-  display: flex;
+.form-group label { 
+  display: flex; 
   align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem; 
+  font-size: 0.85rem;
+  color: var(--text-muted); 
+  font-weight: 600;
 }
 
-.input-wrapper i {
-  position: absolute;
-  left: 1rem;
-  color: var(--text-muted);
-  font-size: 1.2rem;
-}
+.input-wrapper { position: relative; }
 
-.input-wrapper input {
+input {
   width: 100%;
-  padding: 0.85rem 1rem 0.85rem 3rem;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.1rem;
   border-radius: 12px;
   color: white;
   transition: 0.3s;
 }
 
-.input-wrapper input:focus {
+input:focus {
   outline: none;
+  background: rgba(255, 255, 255, 0.06);
   border-color: var(--primary);
-  background: rgba(255, 42, 42, 0.05);
-  box-shadow: 0 0 0 4px rgba(255, 42, 42, 0.1);
 }
 
-.login-btn {
-  height: 50px;
-  justify-content: center;
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-top: 1rem;
+.input-focus-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s ease;
+  transform: translateX(-50%);
 }
+
+input:focus + .input-focus-line { width: 100%; }
+
+.btn-login {
+  height: 55px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-login:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px var(--primary-glow);
+}
+
+.btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .error-msg {
   background: rgba(255, 77, 77, 0.1);
   color: #ff4d4d;
-  padding: 0.75rem;
-  border-radius: 10px;
+  padding: 1rem;
+  border-radius: 12px;
   font-size: 0.85rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 77, 77, 0.2);
 }
 
 .back-link {
@@ -238,35 +219,28 @@ const login = () => {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: 2rem;
+  margin-top: 3rem;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.9rem;
   transition: 0.3s;
 }
 
-.back-link:hover {
-  color: var(--primary);
-}
+.back-link:hover { color: white; }
 
-/* Loader */
-.loader {
-  width: 20px;
-  height: 20px;
-  border: 2px solid white;
-  border-bottom-color: transparent;
+.cyber-spinner-mini {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: white;
   border-radius: 50%;
-  display: inline-block;
-  animation: rotation 1s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
-@keyframes rotation {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 576px) {
-  .login-card { padding: 2rem 1.5rem; }
+  .login-card { padding: 3rem 2rem; }
 }
 </style>
 

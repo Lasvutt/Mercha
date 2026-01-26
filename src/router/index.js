@@ -3,7 +3,9 @@ import { useAuthStore } from '../stores/auth'
 
 import UserLayout from '../layouts/UserLayout.vue'
 import HomeView from '../views/HomeView.vue'
+import LoginView from '../views/LoginView.vue'
 import CartView from '../views/CartView.vue'
+// ... existing imports ...
 import CheckoutView from '../views/CheckoutView.vue'
 import PaymentView from '../views/PaymentView.vue'
 import InvoiceView from '../views/InvoiceView.vue'
@@ -20,35 +22,40 @@ const routes = [
         component: UserLayout,
         children: [
             { path: '', component: HomeView },
-            { path: 'cart', component: CartView },
-            { path: 'checkout', component: CheckoutView },
-            { path: 'payment', component: PaymentView },
-            { path: 'invoice/:id', component: InvoiceView },
-            { path: 'orders', component: OrderHistoryView },
+            { path: 'login', component: LoginView },
+            {
+                path: 'cart',
+                component: CartView,
+                meta: { requiresUser: true }
+            },
+            { path: 'checkout', component: CheckoutView, meta: { requiresUser: true } },
+            { path: 'payment', component: PaymentView, meta: { requiresUser: true } },
+            { path: 'invoice/:id', component: InvoiceView, meta: { requiresUser: true } },
+            {
+                path: 'orders',
+                component: OrderHistoryView,
+                meta: { requiresUser: true }
+            },
 
-            // Seller routes nested in UserLayout for Sidebar access, or could be separate
-            // Requirement says "Seller can access dashboard", usually implies a separate area
-            // but for simplicity we can keep the layout or use a new one. 
-            // Let's reuse layout for Sidebar consistency but protect the routes.
             {
                 path: 'seller/dashboard',
                 component: SellerDashboard,
-                meta: { requiresAuth: true }
+                meta: { requiresSeller: true }
             },
             {
                 path: 'seller/products',
                 component: SellerProducts,
-                meta: { requiresAuth: true }
+                meta: { requiresSeller: true }
             },
             {
                 path: 'seller/products/add',
                 component: SellerAddProduct,
-                meta: { requiresAuth: true }
+                meta: { requiresSeller: true }
             },
             {
                 path: 'seller/products/edit/:id',
                 component: SellerAddProduct,
-                meta: { requiresAuth: true }
+                meta: { requiresSeller: true }
             }
         ]
     },
@@ -65,8 +72,12 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
     const authStore = useAuthStore()
-    if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+
+    if (to.meta.requiresSeller && !authStore.isSeller) {
         next('/seller/login')
+    } else if (to.meta.requiresUser && !authStore.isUser && !authStore.isSeller) {
+        // If it requires user but no user/seller is logged in, go to login
+        next('/login')
     } else {
         next()
     }

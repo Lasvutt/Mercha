@@ -1,14 +1,15 @@
 :root {
-  --primary: #ff2a2a;
-  --primary-dark: #cc0000;
-  --primary-glow: rgba(255, 42, 42, 0.5);
-  --bg-dark: #0a0a0a;
-  --bg-card: #141414;
-  --bg-sidebar: #0f0f0f;
+  --primary: #a855f7;
+  --primary-dark: #7e22ce;
+  --primary-glow: rgba(168, 85, 247, 0.4);
+  --bg-dark: #0f0c29;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-sidebar: rgba(15, 12, 41, 0.9);
   --text-main: #ffffff;
-  --text-muted: #888888;
-  --border: #333333;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
   --font-body: 'Outfit', sans-serif;
+  --neon-purple: #a855f7;
 }
 
 * {
@@ -125,6 +126,21 @@ input:focus {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
 /* Animations */

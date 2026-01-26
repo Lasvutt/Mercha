@@ -2,20 +2,35 @@ import { defineStore } from 'pinia'
 
 export const useAuthStore = defineStore('auth', {
     state: () => ({
-        isAuthenticated: localStorage.getItem('isSeller') === 'true'
+        isSeller: localStorage.getItem('isSeller') === 'true',
+        isUser: localStorage.getItem('isUser') === 'true'
     }),
+    getters: {
+        isAuthenticated: (state) => state.isSeller || state.isUser
+    },
     actions: {
-        login(username, password) {
+        sellerLogin(username, password) {
             if (username === 'admin' && password === 'admin') {
-                this.isAuthenticated = true
+                this.isSeller = true
                 localStorage.setItem('isSeller', 'true')
                 return true
             }
             return false
         },
+        userLogin(username, password) {
+            // Simplified user login for demo purposes
+            if (username && password) {
+                this.isUser = true
+                localStorage.setItem('isUser', 'true')
+                return true
+            }
+            return false
+        },
         logout() {
-            this.isAuthenticated = false
+            this.isSeller = false
+            this.isUser = false
             localStorage.removeItem('isSeller')
+            localStorage.removeItem('isUser')
         }
     }
 })

@@ -1,90 +1,63 @@
 <template>
   <div class="seller-products container">
-    <div class="flex-between header">
+    <div class="header-section flex-between">
       <div>
-        <h1 class="text-gradient">My Products</h1>
-        <p class="text-muted">Manage your game inventory and details</p>
+        <h1 class="text-neon-title">Katalog <span class="dim">Game</span></h1>
+        <p class="subtitle">Kelola inventori transmisi dan detail metadata game Anda.</p>
       </div>
-      <router-link to="/seller/products/add" class="btn btn-primary">
-        <i class="ri-add-line"></i> Add New Product
+      <router-link to="/seller/products/add" class="btn-add-cyber">
+        <i class="ri-add-line"></i> <span>Listing Baru</span>
       </router-link>
     </div>
 
-    <div class="card table-card">
-      <div class="table-header">
-        <div class="search-box">
-          <i class="ri-search-line"></i>
-          <input v-model="searchQuery" placeholder="Search products...">
+    <div class="product-list-cyber">
+      <div v-for="product in filteredProducts" :key="product.id" class="glass-card product-card-entry">
+        <div class="entry-visual">
+          <img :src="product.image" class="product-thumb">
+          <div class="img-glow"></div>
         </div>
-        <div class="table-actions">
-          <span class="count">{{ filteredProducts.length }} Products found</span>
+        
+        <div class="entry-main">
+          <div class="entry-header">
+            <span class="cyber-chip">{{ product.category }}</span>
+            <div class="product-id-tag">ID: {{ product.id }}</div>
+          </div>
+          <h3 class="product-name">{{ product.title }}</h3>
+          <div class="entry-stats">
+            <div class="stat"><i class="ri-money-dollar-circle-line"></i> {{ formatPrice(product.price) }}</div>
+            <div class="stat"><i class="ri-stack-line"></i> {{ product.stock || 0 }} u</div>
+            <div class="stat rating"><i class="ri-star-smile-line"></i> {{ product.rating || '0.0' }}</div>
+          </div>
+        </div>
+
+        <div class="entry-actions">
+          <button @click="editProduct(product.id)" class="btn-action edit" title="Edit Metadata">
+            <i class="ri-quill-pen-line"></i>
+          </button>
+          <button @click="confirmDelete(product)" class="btn-action delete" title="Terminasi Listing">
+            <i class="ri-delete-bin-4-line"></i>
+          </button>
         </div>
       </div>
 
-      <div class="table-responsive">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Product Details</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th>Rating</th>
-              <th class="text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="product in filteredProducts" :key="product.id">
-              <td>
-                <div class="product-info">
-                  <img :src="product.image" class="product-thumb">
-                  <div>
-                    <div class="product-name">{{ product.title }}</div>
-                    <div class="product-id">ID: {{ product.id }}</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <span class="category-chip">{{ product.category }}</span>
-              </td>
-              <td class="price-cell">{{ formatPrice(product.price) }}</td>
-              <td>{{ product.stock || 0 }}</td>
-              <td>
-                <div class="rating-cell">
-                  <i class="ri-star-fill"></i> {{ product.rating || 'N/A' }}
-                </div>
-              </td>
-              <td class="text-right">
-                <div class="action-btns">
-                  <button @click="editProduct(product.id)" class="btn-action edit" title="Edit">
-                    <i class="ri-edit-line"></i>
-                  </button>
-                  <button @click="confirmDelete(product)" class="btn-action delete" title="Delete">
-                    <i class="ri-delete-bin-line"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr v-if="filteredProducts.length === 0">
-              <td colspan="6" class="empty-state">
-                <i class="ri-search-2-line"></i>
-                <p>No products match your search.</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div v-if="filteredProducts.length === 0" class="empty-state-cyber glass-card">
+        <i class="ri-radar-line"></i>
+        <p>Tidak ada entitas yang cocok dengan kriteria pencarian.</p>
       </div>
     </div>
 
     <!-- Delete Confirmation Modal -->
-    <transition name="fade">
+    <transition name="modal">
       <div v-if="showDeleteModal" class="modal-overlay" @click="showDeleteModal = false">
-        <div class="card modal-card" @click.stop>
-          <h3>Delete Product?</h3>
-          <p>Are you sure you want to delete <strong>{{ productToDelete?.title }}</strong>? This action cannot be undone.</p>
-          <div class="modal-footer">
-            <button @click="showDeleteModal = false" class="btn btn-secondary">Cancel</button>
-            <button @click="deleteProduct" class="btn btn-primary">Yes, Delete</button>
+        <div class="glass-card modal-card-cyber" @click.stop>
+          <div class="modal-icon-del">
+            <i class="ri-alert-line"></i>
+          </div>
+          <h3>Terminasi Listing?</h3>
+          <p>Apakah Anda yakin ingin menghapus <strong>{{ productToDelete?.title }}</strong>? Data yang dihapus tidak dapat dipulihkan dari core.</p>
+          <div class="modal-footer-cyber">
+            <button @click="showDeleteModal = false" class="btn-cancel">Batalkan</button>
+            <button @click="deleteProduct" class="btn-confirm-del">Konfirmasi Hapus</button>
           </div>
         </div>
       </div>
@@ -112,7 +85,7 @@ const filteredProducts = computed(() => {
   )
 })
 
-const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(p)
+const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(p)
 
 const editProduct = (id) => {
   router.push(`/seller/products/edit/${id}`)
@@ -134,55 +107,173 @@ const deleteProduct = async () => {
 </script>
 
 <style scoped>
-.seller-products { padding-bottom: 3rem; }
-.header { margin-bottom: 2rem; }
+.seller-products { padding: 2rem 1.5rem 6rem; }
 
-.table-card { padding: 1.5rem; overflow: hidden; }
-.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; }
+.text-neon-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-.search-box { position: relative; flex: 1; max-width: 400px; }
-.search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
-.search-box input { width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px; color: white; transition: 0.3s; }
-.search-box input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(255, 42, 42, 0.1); }
+.dim { opacity: 0.6; }
+.subtitle { color: var(--text-muted); margin-top: 0.5rem; font-size: 1rem; }
 
-.count { color: var(--text-muted); font-size: 0.9rem; }
+.btn-add-cyber {
+  background: var(--primary);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: 0.3s;
+  box-shadow: 0 0 15px var(--primary-glow);
+}
 
-.table-responsive { overflow-x: auto; width: 100%; }
-.table { width: 100%; border-collapse: collapse; }
-.table th { text-align: left; padding: 1rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 2px solid var(--border); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-.table td { padding: 1.25rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.btn-add-cyber:hover { transform: translateY(-2px); box-shadow: 0 0 25px var(--primary-glow); }
 
-.product-info { display: flex; align-items: center; gap: 1rem; }
-.product-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
-.product-name { font-weight: 600; color: white; margin-bottom: 0.2rem; }
-.product-id { font-size: 0.75rem; color: var(--text-muted); font-family: monospace; }
+.product-list-cyber {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
 
-.category-chip { background: rgba(255, 255, 255, 0.05); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; color: var(--text-muted); }
-.price-cell { font-weight: 700; color: var(--primary); }
-.rating-cell { display: flex; align-items: center; gap: 0.4rem; color: #ffca28; font-weight: 600; }
+.product-card-entry {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.5rem;
+  transition: 0.4s;
+}
 
-.text-right { text-align: right; }
-.action-btns { display: flex; justify-content: flex-end; gap: 0.5rem; }
-.btn-action { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-muted); cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
-.btn-action.edit:hover { background: rgba(0, 123, 255, 0.1); color: #007bff; border-color: #007bff; }
-.btn-action.delete:hover { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border-color: #ff4d4d; }
+.product-card-entry:hover {
+  transform: translateX(10px);
+  border-color: var(--primary);
+}
 
-.empty-state { text-align: center; padding: 4rem !important; color: var(--text-muted); }
-.empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; display: block; }
+.entry-visual {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
 
-/* Modal Styles */
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-.modal-card { max-width: 400px; width: 100%; padding: 2rem; border: 1px solid var(--border); }
-.modal-card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
-.modal-card p { color: var(--text-muted); margin-bottom: 2rem; line-height: 1.5; }
-.modal-footer { display: flex; justify-content: flex-end; gap: 1rem; }
+.product-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
 
-.fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
-.fade-enter-from, .fade-leave-to { opacity: 0; }
+.img-glow {
+  position: absolute;
+  inset: -5px;
+  background: var(--primary);
+  filter: blur(15px);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.product-card-entry:hover .img-glow {
+  opacity: 0.2;
+}
+
+.entry-main {
+  flex: 1;
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: white;
+  margin: 0.5rem 0;
+}
+
+.product-id-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.entry-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stat i {
+  color: var(--primary);
+}
+
+.stat.rating {
+  color: #fbbf24;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Reusing existing badge/button styles */
+.cyber-chip { 
+  background: rgba(168, 85, 247, 0.1); 
+  color: var(--primary); 
+  padding: 5px 12px; 
+  border-radius: 8px; 
+  font-size: 0.75rem; 
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.btn-action { width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(255, 255, 255, 0.02); color: var(--text-muted); cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.btn-action.edit:hover { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border-color: #38bdf8; }
+.btn-action.delete:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: #ef4444; }
+
+.empty-state-cyber { text-align: center; padding: 6rem !important; color: var(--text-muted); border-radius: 30px; }
+.empty-state-cyber i { font-size: 4rem; opacity: 0.1; display: block; margin-bottom: 2rem; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 12, 41, 0.8); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.modal-card-cyber { max-width: 450px; width: 100%; padding: 3rem; text-align: center; border-radius: 30px; border: 1px solid rgba(239, 68, 68, 0.2); }
+.modal-icon-del { font-size: 3rem; color: #ef4444; margin-bottom: 1.5rem; }
+.modal-card-cyber h3 { color: white; margin-bottom: 1rem; }
+.modal-card-cyber p { color: var(--text-muted); line-height: 1.6; margin-bottom: 2.5rem; }
+.modal-footer-cyber { display: flex; gap: 1.5rem; }
+.btn-cancel { flex: 1; padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; font-weight: 700; cursor: pointer; }
+.btn-confirm-del { flex: 1.5; padding: 1rem; border-radius: 12px; background: #ef4444; border: none; color: white; font-weight: 700; cursor: pointer; box-shadow: 0 0 20px rgba(239, 68, 68, 0.2); }
+
+.modal-enter-active, .modal-leave-active { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.modal-enter-from, .modal-leave-to { opacity: 0; transform: scale(0.9); }
 
 @media (max-width: 768px) {
-  .table-header { flex-direction: column; align-items: stretch; }
-  .search-box { max-width: none; }
+  .product-card-entry { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .entry-visual { width: 100%; height: 200px; }
+  .entry-actions { justify-content: flex-end; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+  .entry-stats { flex-wrap: wrap; gap: 1rem; }
 }
 </style>
 
